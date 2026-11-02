@@ -23,7 +23,7 @@ Exemple :
   "image": "https://exemple.ch/images/diavola.jpg",
   "quantityLimit": 10
 }
-
+```
 
 ## Routes de la ressource Pizzas
 
@@ -41,4 +41,3 @@ Conventions appliquées : ressource au pluriel, noms et non verbes dans l'URL, l
 1. Microsoft Azure — Best practices for RESTful web API design : https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design
 2. MDN — Méthodes de requête HTTP : https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Methods
 3. MDN — Codes de statut HTTP : https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Status
-```
