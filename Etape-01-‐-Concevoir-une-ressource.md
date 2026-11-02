@@ -240,3 +240,49 @@ Conventions appliquées : ressource au pluriel, noms et non verbes dans l'URL, l
 2. MDN — Méthodes de requête HTTP : https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Methods
 3. MDN — Codes de statut HTTP : https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Status
 4. CPNV — I321, Définir les routes : https://cpnv-kmi-i321.github.io/I321/laboratoires/projet-foodtruck/etape-01-concevoir-une-ressource/definir-les-routes/
+
+
+## Modèle de données (Merise)
+
+### MCD — Modèle Conceptuel de Données
+
+```mermaid
+flowchart LR
+    P["PIZZAS<br/>────────<br/>title : Texte (unique)<br/>image : Texte<br/>price : Nombre décimal"]
+    C(("contenir"))
+    I["INGREDIENTS<br/>────────<br/>name : Texte (unique)"]
+    P ---|"1,N"| C
+    C ---|"0,N"| I
+```
+
+- Une pizza contient au minimum 1 et au maximum N ingrédients (1,N).
+- Un ingrédient est contenu dans 0 à N pizzas (0,N).
+- Identifiants naturels : le titre de la pizza et le nom de l'ingrédient sont uniques.
+
+### MLD — Modèle Logique de Données
+
+```mermaid
+erDiagram
+    PIZZAS ||--o{ PIZZAS_INGREDIENTS : contient
+    INGREDIENTS ||--o{ PIZZAS_INGREDIENTS : "est contenu dans"
+    PIZZAS {
+        INTEGER id PK
+        VARCHAR title UK "100, obligatoire"
+        VARCHAR image "255, facultatif"
+        DECIMAL price "5,2, obligatoire"
+    }
+    INGREDIENTS {
+        INTEGER id PK
+        VARCHAR name UK "100, obligatoire"
+    }
+    PIZZAS_INGREDIENTS {
+        INTEGER pizza_id PK, FK
+        INTEGER ingredient_id PK, FK
+    }
+```
+
+- L'association N à N « contenir » devient la table intermédiaire PIZZAS_INGREDIENTS.
+- Sa clé primaire est composée des deux clés étrangères (pizza_id, ingredient_id).
+- Contraintes d'unicité : PIZZAS.title et INGREDIENTS.name.
+
+Source : CPNV — I321, Conception du modèle de données : https://cpnv-kmi-i321.github.io/I321/laboratoires/projet-foodtruck/etape-01-concevoir-une-ressource/conception-du-modele-de-donnees/
