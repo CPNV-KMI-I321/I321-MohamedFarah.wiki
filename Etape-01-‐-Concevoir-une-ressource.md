@@ -286,3 +286,31 @@ erDiagram
 - Contraintes d'unicité : PIZZAS.title et INGREDIENTS.name.
 
 Source : CPNV — I321, Conception du modèle de données : https://cpnv-kmi-i321.github.io/I321/laboratoires/projet-foodtruck/etape-01-concevoir-une-ressource/conception-du-modele-de-donnees/
+
+
+## Une première séquence : créer une pizza
+
+Le diagramme de séquence PlantUML se trouve dans le dépôt : `docs/sequence-create-pizza.puml`.
+
+Responsabilité de chaque couche :
+
+| Couche | Fichier | Responsabilité |
+|---|---|---|
+| Global Router | app.js | Reçoit la requête et la délègue au routeur de la ressource |
+| Pizza Router | pizzaRoutes.js | Associe le verbe HTTP et le chemin à une fonction du controller |
+| Controller | pizzaController.js | Pilote le traitement et choisit le code HTTP de la réponse |
+| Entity | Pizza | Valide les données et dialogue avec la base de données |
+| Base de données | - | Stocke les pizzas |
+
+### Différences avec l'exemple fourni
+
+| Exemple fourni (produits) | Notre conception (pizzas) | Justification |
+|---|---|---|
+| Création réussie : 200 OK | 201 Created | Une création réussie doit renvoyer 201 [1][3] |
+| Réponse : {"success":true,"message":"..."} | Réponse : la pizza créée avec son id | Le client récupère directement la ressource et son identifiant [1] |
+| Chemin versionné /api/v1/products | Chemin /api/pizzas | Pas de gestion de version pour l'instant |
+| Entité Sequelize + MySQL | Données en mémoire pour l'instant | La base de données sera ajoutée dans une étape ultérieure |
+
+Sources :
+- PlantUML — Diagrammes de séquence : https://plantuml.com/fr/sequence-diagram
+- CPNV — I321, Une première séquence : https://cpnv-kmi-i321.github.io/I321/laboratoires/projet-foodtruck/etape-01-concevoir-une-ressource/une-premiere-sequence.html
