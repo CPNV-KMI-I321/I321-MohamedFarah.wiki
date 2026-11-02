@@ -21,6 +21,7 @@ Exemple :
   "ingredients": ["Tomate", "Mozzarella"],
   "price": 12.0
 }
+```
 
 ## Routes de la ressource Pizzas
 
@@ -62,5 +63,4 @@ Besoin métier : afficher toutes les pizzas actuellement proposées sur la carte
     "price": 19.0
   }
 ]
-```
 ```
