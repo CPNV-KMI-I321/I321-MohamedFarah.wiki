@@ -36,6 +36,24 @@ Exemple :
 | DELETE | /api/pizzas/:id | Supprimer une pizza | 204 No Content | 404 Not Found |
 
 Conventions appliquées : ressource au pluriel, noms et non verbes dans l'URL, l'action est portée par la méthode HTTP. [1]
+## Séquence : afficher une pizza
+
+```mermaid
+sequenceDiagram
+    actor P as Pizzaïolo
+    participant API as API Express
+    participant DB as Base de données
+
+    P->>API: GET /api/pizzas/1
+    API->>DB: Chercher la pizza id = 1
+    alt Pizza trouvée
+        DB-->>API: Données de la pizza
+        API-->>P: 200 OK + JSON de la pizza
+    else Pizza inexistante
+        DB-->>API: Aucun résultat
+        API-->>P: 404 Not Found
+    end
+```
 
 ## Sources
 1. Microsoft Azure — Best practices for RESTful web API design : https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design
