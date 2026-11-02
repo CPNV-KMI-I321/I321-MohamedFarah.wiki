@@ -24,10 +24,11 @@ Exemple :
   "quantityLimit": 10
 }
 
+
 ## Routes de la ressource Pizzas
 
- Méthode | Route | Action | Succès | Erreurs 
-
+| Méthode | Route | Action | Succès | Erreurs |
+|---|---|---|---|---|
 | GET | /api/pizzas | Lister toutes les pizzas | 200 OK | - |
 | GET | /api/pizzas/:id | Afficher une pizza | 200 OK | 404 Not Found |
 | POST | /api/pizzas | Créer une pizza | 201 Created | 400 Bad Request |
