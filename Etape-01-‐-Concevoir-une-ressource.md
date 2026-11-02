@@ -149,3 +149,94 @@ Besoin métier : le pizzaïolo ajoute une nouvelle pizza à sa carte.
 | Code | Cas |
 |---|---|
 | 400 | Données invalides ou champ obligatoire manquant (title, ingredients, price) |
+
+### 4. Mettre à jour une pizza
+
+Besoin métier : le pizzaïolo modifie le prix ou les ingrédients d'une pizza existante.
+
+**Structure de l'appel**
+
+| Critères | Valeur |
+|---|---|
+| Verbe HTTP | PATCH |
+| Chemin | /api/pizzas/:id |
+| Paramètres | id (dans le chemin, entier, obligatoire) + corps de la requête (JSON) contenant uniquement les champs à modifier |
+| Type de média envoyé | application/json |
+
+**Exemple de corps de requête** (PATCH /api/pizzas/1)
+```json
+{
+  "price": 13.5,
+  "ingredients": ["Tomate", "Mozzarella", "Basilic"]
+}
+```
+
+**Structure de la réponse « Successful »**
+
+| Critères | Valeur |
+|---|---|
+| Code | 200 |
+| Description | Pizza mise à jour |
+| Type de média | application/json |
+
+**Exemple de réponse**
+```json
+{
+  "id": 1,
+  "title": "Margherita",
+  "image": null,
+  "ingredients": ["Tomate", "Mozzarella", "Basilic"],
+  "price": 13.5
+}
+```
+
+**Réponses d'erreur**
+
+| Code | Cas |
+|---|---|
+| 400 | Données invalides (ex. prix non numérique) |
+| 404 | Aucune pizza ne correspond à cet id |
+
+### 5. Supprimer une pizza
+
+Besoin métier : le pizzaïolo retire une pizza de sa carte.
+
+**Structure de l'appel**
+
+| Critères | Valeur |
+|---|---|
+| Verbe HTTP | DELETE |
+| Chemin | /api/pizzas/:id |
+| Paramètres | id (dans le chemin, entier, obligatoire) |
+
+**Structure de la réponse « Successful »**
+
+| Critères | Valeur |
+|---|---|
+| Code | 204 |
+| Description | Pizza supprimée, aucun contenu renvoyé |
+| Type de média | aucun |
+
+**Réponse d'erreur**
+
+| Code | Cas |
+|---|---|
+| 404 | Aucune pizza ne correspond à cet id |
+
+## Récapitulatif
+
+| Fonctionnalité | Verbe | Chemin | Succès | Erreurs |
+|---|---|---|---|---|
+| Lister les pizzas | GET | /api/pizzas | 200 | - |
+| Afficher une pizza | GET | /api/pizzas/:id | 200 | 404 |
+| Ajouter une pizza | POST | /api/pizzas | 201 | 400 |
+| Mettre à jour une pizza | PATCH | /api/pizzas/:id | 200 | 400, 404 |
+| Supprimer une pizza | DELETE | /api/pizzas/:id | 204 | 404 |
+
+Conventions appliquées : ressource au pluriel, noms et non verbes dans l'URL, l'action est portée par la méthode HTTP. [1]
+
+## Sources
+1. Microsoft Azure — Best practices for RESTful web API design : https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design
+2. MDN — Méthodes de requête HTTP : https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Methods
+3. MDN — Codes de statut HTTP : https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Status
+4. CPNV — I321, Définir les routes : https://cpnv-kmi-i321.github.io/I321/laboratoires/projet-foodtruck/etape-01-concevoir-une-ressource/definir-les-routes/
