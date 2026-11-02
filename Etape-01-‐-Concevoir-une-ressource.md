@@ -63,6 +63,7 @@ Besoin métier : afficher toutes les pizzas actuellement proposées sur la carte
     "price": 19.0
   }
 ]
+```
 
 ### 2. Afficher une pizza
 
@@ -100,4 +101,3 @@ Besoin métier : consulter le détail d'une pizza précise de la carte.
 | Code | Cas |
 |---|---|
 | 404 | Aucune pizza ne correspond à cet id |
-```
