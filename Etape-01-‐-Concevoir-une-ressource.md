@@ -21,4 +21,46 @@ Exemple :
   "ingredients": ["Tomate", "Mozzarella"],
   "price": 12.0
 }
+
+## Routes de la ressource Pizzas
+
+### 1. Lister les pizzas
+
+Besoin métier : afficher toutes les pizzas actuellement proposées sur la carte.
+
+**Structure de l'appel**
+
+| Critères | Valeur |
+|---|---|
+| Verbe HTTP | GET |
+| Chemin | /api/pizzas |
+| Paramètres | Aucun |
+
+**Structure de la réponse « Successful »**
+
+| Critères | Valeur |
+|---|---|
+| Code | 200 |
+| Description | Liste des pizzas |
+| Type de média | application/json |
+
+**Exemple de réponse**
+```json
+[
+  {
+    "id": 1,
+    "title": "Margherita",
+    "image": null,
+    "ingredients": ["Tomate", "Mozzarella"],
+    "price": 12.0
+  },
+  {
+    "id": 2,
+    "title": "La Diavola",
+    "image": "https://exemple.ch/images/diavola.jpg",
+    "ingredients": ["Merguez", "Salami piquant", "Poivrons", "Oignons rouges", "Mozzarella fior di latte"],
+    "price": 19.0
+  }
+]
+```
 ```
