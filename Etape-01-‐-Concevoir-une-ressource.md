@@ -63,4 +63,41 @@ Besoin métier : afficher toutes les pizzas actuellement proposées sur la carte
     "price": 19.0
   }
 ]
+
+### 2. Afficher une pizza
+
+Besoin métier : consulter le détail d'une pizza précise de la carte.
+
+**Structure de l'appel**
+
+| Critères | Valeur |
+|---|---|
+| Verbe HTTP | GET |
+| Chemin | /api/pizzas/:id |
+| Paramètres | id (dans le chemin, entier, obligatoire) |
+
+**Structure de la réponse « Successful »**
+
+| Critères | Valeur |
+|---|---|
+| Code | 200 |
+| Description | La pizza demandée |
+| Type de média | application/json |
+
+**Exemple de réponse** (GET /api/pizzas/1)
+```json
+{
+  "id": 1,
+  "title": "Margherita",
+  "image": null,
+  "ingredients": ["Tomate", "Mozzarella"],
+  "price": 12.0
+}
+```
+
+**Réponse d'erreur**
+
+| Code | Cas |
+|---|---|
+| 404 | Aucune pizza ne correspond à cet id |
 ```
